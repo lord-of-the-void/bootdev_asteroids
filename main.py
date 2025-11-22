@@ -3,28 +3,27 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 
 pygame.init()
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+clock = pygame.time.Clock()
+dt = 0
 
 def main():
-    print("Starting Asteroids with pygame version: VERSION")
+    print("Starting Asteroids with pygame version:", pygame.version.ver)
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-
-# --- Game Loop ---
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     while True:
-        # Step 1: log state
         log_state()
 
-        # Step 2: check for quit events
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
-                return  # exit the loop and end program
+                return
 
-        # Step 3: draw the game (for now just fill black)
         screen.fill("black")
 
-        # Step 4: refresh the display
         pygame.display.flip()
+
+        dt = clock.tick(60) / 1000
 
 if __name__ == "__main__":
     main()
