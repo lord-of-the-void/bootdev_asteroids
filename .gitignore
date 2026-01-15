@@ -7,7 +7,6 @@ wheels/
 *.egg-info
 game_state.jsonl
 game_events.jsonl
-uv.lock
 
 # Virtual environments
 .venv
