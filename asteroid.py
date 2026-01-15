@@ -1,8 +1,8 @@
 import pygame
-import circleshape
+from circleshape import CircleShape
 from constants import LINE_WIDTH
 
-class Asteroid(circleshape.CircleShape):
+class Asteroid(CircleShape):
     containers = ()
     
     def __init__(self, x, y, radius):
